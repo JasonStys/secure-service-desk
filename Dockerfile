@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 # File: Builds a reproducible, non-root PHP application image with compiled frontend assets.
 
-FROM composer:2.10 AS php-dependencies
+FROM composer:2.11 AS php-dependencies
 WORKDIR /build
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --no-interaction --no-scripts --prefer-dist --optimize-autoloader
@@ -14,7 +14,7 @@ COPY resources ./resources
 COPY vite.config.js ./
 RUN npm run build
 
-FROM php:8.5-cli-alpine AS runtime
+FROM php:8.6-cli-alpine AS runtime
 RUN apk add --no-cache postgresql-dev \
     && docker-php-ext-install pdo_pgsql \
     && addgroup -S app \
